@@ -1,0 +1,76 @@
+{
+  "DESIGN_NAME": "user_project_wrapper",
+  "VERILOG_FILES": [
+    "dir::src/user_project_wrapper.v"
+  ],
+  "VERILOG_DEFINES": [
+    "USE_POWER_PINS"
+  ],
+  "CLOCK_PORT": "wb_clk_i",
+  "CLOCK_PERIOD": 20,
+  "CLOCK_UNCERTAINTY_CONSTRAINT": 0.25,
+  "PNR_SDC_FILE": "dir::wrapper.sdc",
+  "SIGNOFF_SDC_FILE": "dir::wrapper.sdc",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    2920,
+    3520
+  ],
+  "CORE_AREA": [
+    12,
+    12,
+    2908,
+    3508
+  ],
+  "VDD_NETS": [
+    "vccd1",
+    "vccd2",
+    "vdda1",
+    "vdda2"
+  ],
+  "GND_NETS": [
+    "vssd1",
+    "vssd2",
+    "vssa1",
+    "vssa2"
+  ],
+  "FP_PDN_MACRO_HOOKS": [
+    "mprj_core vccd1 vssd1 VPWR VGND"
+  ],
+  "SYNTH_ELABORATE_ONLY": true,
+  "RUN_POST_GPL_DESIGN_REPAIR": false,
+  "RUN_POST_CTS_RESIZER_TIMING": false,
+  "GRT_RESIZER_DESIGN_OPTIMIZATIONS": false,
+  "GRT_RESIZER_TIMING_OPTIMIZATIONS": false,
+  "RUN_CTS": false,
+  "MACROS": {
+    "picorv32_wb": {
+      "gds": [
+        "dir::macros/picorv32_wb/gds/picorv32_wb.gds"
+      ],
+      "lef": [
+        "dir::macros/picorv32_wb/lef/picorv32_wb.lef"
+      ],
+      "nl": [
+        "dir::macros/picorv32_wb/nl/picorv32_wb.nl.v"
+      ],
+      "lib": {
+        "*": [
+          "dir::macros/picorv32_wb/lib/picorv32_wb__nom_tt_025C_1v80.lib"
+        ]
+      },
+      "instances": {
+        "mprj_core": {
+          "location": [
+            1250,
+            1550
+          ],
+          "orientation": "N"
+        }
+      }
+    }
+  },
+  "ERROR_ON_NL_ASSIGN_STATEMENTS": false
+}

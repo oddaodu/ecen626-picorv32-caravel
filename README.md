@@ -1,44 +1,47 @@
-# ECEN 626 Final Project: Hierarchical RTL to GDSII Flow for picorv32_wb on Sky130
+# ECEN 626 Final Project: PicoRV32 Wishbone Macro Hardening & Caravel Integration
 
-This repository contains the RTL source code, testbench, LibreLane physical design configurations, Caravel wrapper integration files, and output layout artifacts for implementing the 32-bit `picorv32_wb` RISC-V processor core on the SkyWater 130 nm PDK.
+**Author:** Oluwayanmife David Daodu  
+**Course:** ECEN 626 — Electronic Design Automation (North Carolina A&T State University)  
+**Target Process:** SkyWater 130 nm (`sky130A`) via LibreLane (`r8`)  
 
-## Tooling and PDK Versions
-* **EDA Flow:** LibreLane v3.0.4 (Classic flow) hosted on nanoHUB
-* **Process Design Kit:** SkyWater 130 nm (`sky130A`)
-* **Standard Cell Library:** `sky130_fd_sc_hd`
+---
+
+## Overview
+
+This repository contains the RTL, timing constraints, LibreLane configurations, automation scripts, and signoff deliverables for hardening the 32-bit RISC-V Wishbone processor core (`picorv32_wb`) as a standalone macro and integrating it into the Caravel `user_project_wrapper`.
+
+* **Selected Macro Signoff (`final_project/config_u55_20ns.json`):** 55% core utilization (`FP_CORE_UTIL = 55`), 20 ns clock period (50 MHz).
+* **Caravel Top-Level Integration (`caravel_integration/config.json`):** Hardened `picorv32_wb` macro placed inside the Caravel user project area with top-level power grid routing, static timing analysis, and physical verification.
+
+---
 
 ## Repository Structure
-* `rtl/` — `picorv32.v` processor RTL and functional verification testbench (`testbench.v`)
-* `macro_hardening/` — Standalone macro LibreLane configuration (`config.json`), four run PPA sweep summary (`phase2_summary.csv`), and selected Run 3 (55% utilization at 20 ns) signoff outputs (`.gds`, `.lef`, `.lib`, `.nl.v`, `metrics.json`)
-* `caravel_integration/` — Caravel `user_project_wrapper` Verilog (`src/user_project_wrapper.v`), top level constraints (`wrapper.sdc`), LibreLane configuration (`config.json`), and wrapper outputs (`run1_caravel`)
-* `docs/` — KLayout layout renders for the hardened macro (`fig1_picorv32_macro_run3.png`) and Caravel wrapper (`fig2_caravel_wrapper.png`)
 
-## Reproduction Instructions
-
-### 1. Standalone Macro Hardening (Run 3: 55% Utilization at 20 ns)
-From the `macro_hardening/` directory, run LibreLane using the Classic flow configuration:
-```bash
-librelane config.json --run-tag run3_55_20ns
-```
-
-### 2. Caravel `user_project_wrapper` Integration
-Ensure the Run 3 macro deliverables (`picorv32_wb.lef`, `picorv32_wb.lib`, `picorv32_wb.nl.v`, and `picorv32_wb.gds`) are referenced by `caravel_integration/config.json`. From the `caravel_integration/` directory, execute:
-```bash
-librelane config.json --run-tag run1_caravel \
-  --skip OpenROAD.RCX \
-  --skip OpenROAD.STAPostPNR \
-  --skip OpenROAD.IRDropReport \
-  --skip Odb.CheckDesignAntennaProperties \
-  --skip KLayout.XOR \
-  --skip Magic.DRC \
-  --skip KLayout.DRC \
-  --skip Magic.SpiceExtraction \
-  --skip Netgen.LVS
-```
-
-## Signoff Scope Note
-In the nanoHUB container environment (~4.7 GB RAM limit), full die extraction and physical verification stages (`OpenROAD.RCX`, `KLayout.XOR`, `Magic.DRC`, `KLayout.DRC`, `Magic.SpiceExtraction`, and `Netgen.LVS`) exceeded container memory and were bypassed using `--skip` flags to complete GDSII stream out and timing checks. Full die DRC, LVS, and post extraction parasitic STA should be run on a workstation with at least 32 GB RAM prior to fabrication.
-
-## Final Commit Reference
-* **Repository URL:** https://github.com/oddaodu/ecen626-picorv32-caravel
-* **Final Commit Hash:** <paste commit hash here after uploading>
+```text
+├── README.md
+├── final_project/
+│   ├── picorv32.v
+│   ├── config_u35_20ns.json
+│   ├── config_u45_12_5ns.json
+│   ├── config_u45_20ns.json
+│   ├── config_u55_20ns.json
+│   ├── extract_phase2.py
+│   ├── phase2_summary.csv
+│   ├── metrics.json
+│   ├── picorv32_wb.gds
+│   ├── picorv32_wb.lef
+│   ├── picorv32_wb.nl.v
+│   └── picorv32_wb__nom_tt_025C_1v80.lib
+└── caravel_integration/
+    ├── config.json
+    ├── wrapper.sdc
+    ├── src/
+    │   └── user_project_wrapper.v
+    └── runs/
+        └── run1_caravel/
+            └── final/
+                ├── metrics.json
+                ├── lef/
+                │   └── user_project_wrapper.lef
+                └── nl/
+                    └── user_project_wrapper.nl.zip

@@ -1,0 +1,19 @@
+{
+  "DESIGN_NAME": "picorv32_wb",
+  "VERILOG_FILES": ["dir::src/picorv32.v"],
+  "CLOCK_PORT": "wb_clk_i",
+  "CLOCK_PERIOD": 20,
+  "PNR_SDC_FILE": "dir::picorv32_wb.sdc",
+  "SIGNOFF_SDC_FILE": "dir::picorv32_wb.sdc",
+  "SYNTH_PARAMETERS": [
+    "ENABLE_COUNTERS=1",
+    "ENABLE_REGS_16_31=1",
+    "ENABLE_REGS_DUALPORT=1",
+    "BARREL_SHIFTER=0",
+    "ENABLE_MUL=0",
+    "ENABLE_DIV=0",
+    "COMPRESSED_ISA=0"
+  ],
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 45
+}
